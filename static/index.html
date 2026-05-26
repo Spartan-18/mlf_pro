@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bus Arrival Dashboard</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Transit operations</p>
+          <h1>Bus Arrival Dashboard</h1>
+        </div>
+        <div class="status-pill" id="apiStatus">Connecting</div>
+      </header>
+
+      <section class="dashboard-grid">
+        <aside class="panel controls-panel">
+          <form id="predictionForm">
+            <div class="section-heading">
+              <p class="eyebrow">Prediction input</p>
+              <h2>Route setup</h2>
+            </div>
+
+            <div class="field">
+              <label for="routeSelect">Route</label>
+              <select id="routeSelect" required>
+                <option value="">Loading routes</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="stopSelect">Stop</label>
+              <select id="stopSelect" required disabled>
+                <option value="">Select route first</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="modelSelect">Model</label>
+              <select id="modelSelect" required></select>
+            </div>
+
+            <button class="primary-action" type="submit">Predict arrival</button>
+          </form>
+        </aside>
+
+        <section class="main-column">
+          <section class="panel prediction-panel">
+            <div class="prediction-copy">
+              <p class="eyebrow">Predicted arrival</p>
+              <div class="time-display" id="arrivalTime">--:--:--</div>
+              <p class="subtle" id="resultMeta">Choose a route and stop to run a prediction.</p>
+            </div>
+
+            <div class="route-card" aria-label="Selected route summary">
+              <div class="route-map" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <div>
+                <span class="metric-label">Selected route</span>
+                <strong id="selectedRoute">Not selected</strong>
+                <small id="selectedStop">No stop selected</small>
+              </div>
+            </div>
+
+            <div class="metrics-grid">
+              <div class="metric-card">
+                <span>Prediction</span>
+                <strong id="baseTime">--:--:--</strong>
+              </div>
+              <div class="metric-card">
+                <span>Model</span>
+                <strong id="selectedModel">--</strong>
+              </div>
+              <div class="metric-card">
+                <span>Route stops</span>
+                <strong id="routeStops">--</strong>
+              </div>
+              <div class="metric-card">
+                <span>Observations</span>
+                <strong id="routeObservations">--</strong>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel model-panel">
+            <div class="section-heading compact">
+              <p class="eyebrow">Model output</p>
+              <h2>Prediction details</h2>
+            </div>
+            <div class="breakdown-list" id="breakdownList">
+              <div class="empty-state">Waiting for prediction</div>
+            </div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

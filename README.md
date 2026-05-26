@@ -40,6 +40,45 @@ pip install -r requirements.txt
 
 If needed, add `tensorflow` to your environment.
 
+## Run the Web Dashboard
+
+Start the FastAPI backend from the project folder:
+
+```bash
+uvicorn app:app --reload
+```
+
+Then open:
+
+```text
+http://127.0.0.1:8000
+```
+
+The dashboard lets you select a route, stop, and model. In this project, `trip_id` is displayed as the route name and `bus_stop` is displayed as the stop name. The matching vehicle, direction, and dataset date are selected internally and sent to the saved ML model with the selected stop.
+
+## Add Real Route and Stop Names
+
+The dataset contains numeric route and stop IDs. The dashboard display names come from:
+
+- `data/route_names.csv`
+- `data/stop_names.csv`
+
+Route name format:
+
+```csv
+trip_id,route_name
+1,Route 1
+```
+
+Stop name format:
+
+```csv
+bus_stop,stop_name
+101,Stop 101
+```
+
+Restart the FastAPI server after editing these files so the dashboard reloads the names.
+
 ## Train and Save Models
 
 Run the training script to build and save both models:
